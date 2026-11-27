@@ -40,3 +40,70 @@ JaCoCo-ийн мөр, салааны тоо зааврын дүнтэй таар
 [Maven лог](results/mvn-verify-start.txt) · [JaCoCo CSV](results/jacoco-start.csv) · [PIT лог](results/pit-start.txt)
 
 ![JaCoCo-ийн эхний хэмжилт](results/jacoco-start.png)
+
+## Хэсэг A — Амьд мутантуудыг ангилах
+
+PIT-ийн эхний тайланд амьд үлдсэн **46 мутант бүгд «Тест дутуу»** ангилалд орсон. Доорх оролт бүр дээр мутантын буцаах утга эсвэл алдаа эх кодынхоос зөрснийг шалгасан тул `Equivalent` ангилалд орох мутант гараагүй.
+
+`Мөр / индекс` нь Java кодын мөр болон PIT-ийн instruction index. Эх кодын хүлээгдсэн утгыг `assertEquals`-оор, `IllegalArgumentException`-ийг `assertThrows`-оор шалгана.
+
+### `letterGrade()`
+
+| Мөр / индекс | PIT-ийн тайлбар | Ангилал | Шалгах оролт | Эх код → мутант |
+| --- | --- | --- | --- | --- |
+| 20 / 6 | changed conditional boundary (`score < 0` → `score <= 0`) | Тест дутуу | `0` | `"F"` → `IllegalArgumentException` |
+| 20 / 10 | changed conditional boundary (`score > 100` → `score >= 100`) | Тест дутуу | `100` | `"A"` → `IllegalArgumentException` |
+| 23 / 26 | changed conditional boundary (`score >= 90` → `score > 90`) | Тест дутуу | `90` | `"A"` → `"B"` |
+| 23 / 26 | removed conditional (A салааг алгассан) | Тест дутуу | `95` | `"A"` → `"B"` |
+| 23 / 26 | removed conditional (A салааны нөхцөлийг үргэлж үнэн болгосон) | Тест дутуу | `85` | `"B"` → `"A"` |
+| 23 / 28 | replaced return value | Тест дутуу | `95` | `"A"` → `""` |
+| 24 / 35 | changed conditional boundary (`score >= 80` → `score > 80`) | Тест дутуу | `80` | `"B"` → `"C"` |
+| 24 / 35 | removed conditional (B салааг алгассан) | Тест дутуу | `85` | `"B"` → `"C"` |
+| 24 / 35 | removed conditional (B салааны нөхцөлийг үргэлж үнэн болгосон) | Тест дутуу | `75` | `"C"` → `"B"` |
+| 24 / 37 | replaced return value | Тест дутуу | `85` | `"B"` → `""` |
+| 25 / 44 | changed conditional boundary (`score >= 70` → `score > 70`) | Тест дутуу | `70` | `"C"` → `"D"` |
+| 25 / 44 | removed conditional (C салааг алгассан) | Тест дутуу | `75` | `"C"` → `"D"` |
+| 25 / 44 | removed conditional (C салааны нөхцөлийг үргэлж үнэн болгосон) | Тест дутуу | `65` | `"D"` → `"C"` |
+| 25 / 46 | replaced return value | Тест дутуу | `75` | `"C"` → `""` |
+| 26 / 53 | changed conditional boundary (`score >= 60` → `score > 60`) | Тест дутуу | `60` | `"D"` → `"F"` |
+| 26 / 53 | removed conditional (D салааг алгассан) | Тест дутуу | `65` | `"D"` → `"F"` |
+| 26 / 53 | removed conditional (D салааны нөхцөлийг үргэлж үнэн болгосон) | Тест дутуу | `30` | `"F"` → `"D"` |
+| 26 / 55 | replaced return value | Тест дутуу | `65` | `"D"` → `""` |
+| 27 / 60 | replaced return value | Тест дутуу | `30` | `"F"` → `""` |
+
+### `gpa()`
+
+| Мөр / индекс | PIT-ийн тайлбар | Ангилал | Шалгах оролт | Эх код → мутант |
+| --- | --- | --- | --- | --- |
+| 36 / 88 | changed switch default to be first case (`F` дүнг 4.0 гэж тооцсон) | Тест дутуу | `[40]` | `0.0` → `4.0` |
+| 38 / 102 | replaced double addition with subtraction (`total += 3` → `total -= 3`) | Тест дутуу | `[85]` | `3.0` → `-3.0` |
+| 40 / 118 | replaced double addition with subtraction (`total += 1` → `total -= 1`) | Тест дутуу | `[65]` | `1.0` → `-1.0` |
+| 44 / 134 | replaced return value | Тест дутуу | `[85]` | `3.0` → `0.0` |
+
+### `scholarship()`
+
+| Мөр / индекс | PIT-ийн тайлбар | Ангилал | Шалгах оролт | Эх код → мутант |
+| --- | --- | --- | --- | --- |
+| 48 / 6 | changed conditional boundary (`gpa < 0` → `gpa <= 0`) | Тест дутуу | `0.0, 1, false` | `0` → `IllegalArgumentException` |
+| 48 / 6 | removed conditional (`gpa < 0` шалгалтыг алгассан) | Тест дутуу | `-0.1, 1, false` | `IllegalArgumentException` → `0` |
+| 48 / 12 | changed conditional boundary (`credits < 0` → `credits <= 0`) | Тест дутуу | `3.1, 0, false` | `50` → `IllegalArgumentException` |
+| 51 / 25 | removed conditional (Сахилгын зөрчлийг үл тоосон) | Тест дутуу | `4.0, 20, true` | `0` → `100` |
+| 51 / 25 | removed conditional (Бүгдийг зөрчилтэй гэж үзсэн) | Тест дутуу | `3.9, 16, false` | `100` → `0` |
+| 52 / 34 | changed conditional boundary (`gpa >= 3.8` → `gpa > 3.8`) | Тест дутуу | `3.8, 15, false` | `100` → `70` |
+| 52 / 34 | removed conditional (`gpa >= 3.8` нөхцөлийг үргэлж худал болгосон) | Тест дутуу | `3.9, 16, false` | `100` → `70` |
+| 52 / 34 | removed conditional (`gpa >= 3.8` нөхцөлийг үргэлж үнэн болгосон) | Тест дутуу | `3.7, 15, false` | `70` → `100` |
+| 52 / 37 | changed conditional boundary (`credits >= 15` → `credits > 15`) | Тест дутуу | `3.8, 15, false` | `100` → `70` |
+| 52 / 37 | removed conditional (`credits >= 15` нөхцөлийг үргэлж худал болгосон) | Тест дутуу | `3.9, 16, false` | `100` → `70` |
+| 52 / 37 | removed conditional (`credits >= 15` нөхцөлийг үргэлж үнэн болгосон) | Тест дутуу | `3.9, 14, false` | `70` → `100` |
+| 52 / 39 | replaced return value | Тест дутуу | `3.9, 16, false` | `100` → `0` |
+| 53 / 46 | changed conditional boundary (`gpa >= 3.4` → `gpa > 3.4`) | Тест дутуу | `3.4, 12, false` | `70` → `50` |
+| 53 / 46 | removed conditional (`gpa >= 3.4` нөхцөлийг үргэлж худал болгосон) | Тест дутуу | `3.5, 13, false` | `70` → `50` |
+| 53 / 46 | removed conditional (`gpa >= 3.4` нөхцөлийг үргэлж үнэн болгосон) | Тест дутуу | `3.3, 12, false` | `50` → `70` |
+| 53 / 49 | changed conditional boundary (`credits >= 12` → `credits > 12`) | Тест дутуу | `3.4, 12, false` | `70` → `50` |
+| 53 / 49 | removed conditional (`credits >= 12` нөхцөлийг үргэлж худал болгосон) | Тест дутуу | `3.5, 13, false` | `70` → `50` |
+| 53 / 49 | removed conditional (`credits >= 12` нөхцөлийг үргэлж үнэн болгосон) | Тест дутуу | `3.5, 11, false` | `50` → `70` |
+| 53 / 51 | replaced return value | Тест дутуу | `3.5, 13, false` | `70` → `0` |
+| 54 / 58 | changed conditional boundary (`gpa >= 3.0` → `gpa > 3.0`) | Тест дутуу | `3.0, 5, false` | `50` → `0` |
+| 54 / 58 | removed conditional (`gpa >= 3.0` нөхцөлийг үргэлж худал болгосон) | Тест дутуу | `3.1, 5, false` | `50` → `0` |
+| 54 / 58 | removed conditional (`gpa >= 3.0` нөхцөлийг үргэлж үнэн болгосон) | Тест дутуу | `2.0, 1, false` | `0` → `50` |
+| 54 / 60 | replaced return value | Тест дутуу | `3.1, 5, false` | `50` → `0` |
